@@ -1,0 +1,31 @@
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import String, ForeignKey
+from config_db import db
+from uuid import uuid4
+from .autor_book_relation import autor_book_relation
+
+
+class Book(db.Model):
+    __tablename__ = "book"
+
+    book_id: Mapped[str] = mapped_column(
+        String(36),
+        primary_key=True,
+        default=lambda: str(uuid4()),
+        unique=True,
+        nullable=False
+    )
+
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("user.user_id"),
+        nullable=False
+    )
+
+    user: Mapped["User"] = relationship(back_populates="books")
+
+    authors: Mapped[list["Author"]] = relationship(
+        secondary=autor_book_relation,
+        back_populates="books"
+    )

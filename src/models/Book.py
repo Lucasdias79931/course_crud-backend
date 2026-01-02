@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, ForeignKey, Enum
-from src.models.database import db
+from .database import db
 from uuid import uuid4
-from src.models.author_book_ralation import autor_book_relation
-from src.enuns.enuns import Visualization
+from .author_book_ralation import autor_book_relation
+from ..enums.enums import Visualization
 
 class Book(db.Model):
-    __tablename__ = "book"
+    __tablename__ = "Book"
 
     book_id: Mapped[str] = mapped_column(
         String(36),
@@ -19,13 +19,13 @@ class Book(db.Model):
     title: Mapped[str] = mapped_column(String(200), nullable=False)
 
     user_id: Mapped[str] = mapped_column(
-        ForeignKey("user.user_id"),
+        ForeignKey("User.user_id"),
         nullable=False
     )
 
-    user: Mapped["User"] = relationship(back_populates="books")
+    user: Mapped["User"] = relationship(back_populates="Book")
 
     authors: Mapped[list["Author"]] = relationship(
         secondary=autor_book_relation,
-        back_populates="books"
+        back_populates="Book"
     )

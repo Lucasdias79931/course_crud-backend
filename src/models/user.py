@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, BigInteger, Enum
 from uuid import uuid4
-from src.models.database import db
-from src.enuns.enuns import Status
+from .database import db
+from ..enums.enums import Status
 
 
 class User(db.Model):
-    __tablename__ = "user"
+    __tablename__ = "User"
 
     user_id: Mapped[str] = mapped_column(
         String(36),
@@ -26,6 +26,6 @@ class User(db.Model):
     )
 
     books: Mapped[list["Book"]] = relationship(
-        back_populates="user",
+        back_populates="User",
         cascade="all, delete-orphan"
     )

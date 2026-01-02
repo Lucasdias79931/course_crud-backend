@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, ForeignKey
-from config_db import db
+from sqlalchemy import String, ForeignKey, Enum
+from src.models.database import db
 from uuid import uuid4
-from .autor_book_relation import autor_book_relation
-
+from src.models.author_book_ralation import autor_book_relation
+from src.enuns.enuns import Visualization
 
 class Book(db.Model):
     __tablename__ = "book"
@@ -15,7 +15,7 @@ class Book(db.Model):
         unique=True,
         nullable=False
     )
-
+    visualization: Mapped[Enum] = mapped_column(Enum(Visualization), nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
 
     user_id: Mapped[str] = mapped_column(

@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, BigInteger, Enum
 from uuid import uuid4
-from config_db import db
+from src.models.database import db
 from src.enuns.enuns import Status
 
 

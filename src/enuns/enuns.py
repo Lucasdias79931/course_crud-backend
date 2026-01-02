@@ -7,4 +7,6 @@ class Status(Enum):
     pending = 3
 
 
-    
+class Visualization(Enum):
+    public = 1
+    private = 2

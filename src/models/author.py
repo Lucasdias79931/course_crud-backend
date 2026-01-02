@@ -1,6 +1,6 @@
 from sqlalchemy import String, Integer, Enum
 from sqlalchemy.orm import mapped_column, Mapped
-from config_db import db
+from src.models.database import db
 from uuid import uuid4
 
 class Author(db.Model):

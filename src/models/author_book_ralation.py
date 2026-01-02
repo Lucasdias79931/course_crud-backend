@@ -1,6 +1,6 @@
 from sqlalchemy.orm import  mapped_column
 from sqlalchemy import String, ForeignKey, Table, Column
-from config_db import db
+from src.models.database import db
 
 
 

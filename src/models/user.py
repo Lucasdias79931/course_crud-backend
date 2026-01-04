@@ -2,7 +2,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, BigInteger, Enum
 from uuid import uuid4
 from .database import db
-from ..enums.enums import Status
+from ..enums.enums import Status,Role
 
 
 class User(db.Model):
@@ -23,7 +23,10 @@ class User(db.Model):
         nullable=False,
         default=Status.isActive
     )
-
+    role: Mapped[Role] = mapped_column(
+        Enum(Role),
+        nullable=False
+    )
     books: Mapped[list["Book"]] = relationship(
         "Book",
         back_populates="user",

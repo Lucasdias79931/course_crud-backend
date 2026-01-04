@@ -10,3 +10,7 @@ class Status(Enum):
 class Visualization(Enum):
     public = 1
     private = 2
+
+class Role(Enum):
+    ADM = 1
+    Normal = 2

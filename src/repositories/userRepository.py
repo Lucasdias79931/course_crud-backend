@@ -12,7 +12,8 @@ class UserRepository:
                 user_id=user_dto.user_id,
                 name=user_dto.name,
                 cpf=user_dto.cpf,
-                password=user_dto.password
+                password=user_dto.password,
+                role=user_dto.role
             )
 
             db.session.add(user)
@@ -22,6 +23,7 @@ class UserRepository:
                 user_id=user.user_id,
                 name=user.name,
                 cpf=user.cpf,
+                role=user.role,
                 books=[]
             )
 
@@ -40,6 +42,7 @@ class UserRepository:
                 user_id=user.user_id,
                 name=user.name,
                 cpf=user.cpf,
+                role=user.role,
                 books=[
                     book.title for book in user.books
                 ]

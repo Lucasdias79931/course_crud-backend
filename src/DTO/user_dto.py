@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-
+from enum import Enum
 
 @dataclass
 class User_save:
@@ -8,6 +8,7 @@ class User_save:
     password:str
     cpf:int
     books:list
+    role:Enum
 
 @dataclass 
 class User_read:
@@ -15,3 +16,4 @@ class User_read:
     name:str
     cpf:int
     books:list
+    role:Enum

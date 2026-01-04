@@ -9,7 +9,7 @@ load_dotenv()
 
 migrate = Migrate()
 
-def create_app():
+def create_app(Config=Config):
     try:
         app = Flask(__name__)
         Config.config_app(app)

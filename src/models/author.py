@@ -17,8 +17,9 @@ class Author(db.Model):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
 
     books: Mapped[list["Book"]] = relationship(
+        'Book',
         secondary=autor_book_relation,
-        back_populates="Author"
+        back_populates="authors"
     )
 
 

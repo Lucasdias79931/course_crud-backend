@@ -23,9 +23,12 @@ class Book(db.Model):
         nullable=False
     )
 
-    user: Mapped["User"] = relationship(back_populates="Book")
+    user: Mapped["User"] = relationship(
+        "User",
+        back_populates="books")
 
     authors: Mapped[list["Author"]] = relationship(
+        'Author',
         secondary=autor_book_relation,
-        back_populates="Book"
+        back_populates="books"
     )

@@ -11,7 +11,6 @@ class User(db.Model):
     user_id: Mapped[str] = mapped_column(
         String(36),
         primary_key=True,
-        default=lambda: str(uuid4()),
         unique=True,
         nullable=False
     )
@@ -26,6 +25,7 @@ class User(db.Model):
     )
 
     books: Mapped[list["Book"]] = relationship(
-        back_populates="User",
+        "Book",
+        back_populates="user",
         cascade="all, delete-orphan"
     )

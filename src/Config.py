@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 from dotenv import load_dotenv
 import os
 import traceback
@@ -17,7 +17,10 @@ class Config:
 
             app.config["secret_key"] = os.getenv('secret_key')        
 
-        
+            
+            @app.route("/debugger",methods=['GET'])
+            def debugger():
+                return jsonify({"status":"ok","msg":"hello flask"})
         except Exception as error:
             traceback.print_exc()
             raise error

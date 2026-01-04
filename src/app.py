@@ -18,9 +18,16 @@ def create_app():
         db.init_app(app=app)
         migrate.init_app(app=app,db=db)
 
+
         return app
         
     except Exception:
         traceback.print_exc()
 
 
+
+
+
+if __name__ == "__main__":
+    app = create_app()
+    app.run(debug=True, port=5000, host="0.0.0.0")

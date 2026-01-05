@@ -1,5 +1,5 @@
 from src.app import create_app
-from src.repositories.userRepository import UserRepository
+from src.repositories.user_Repository import UserRepository
 from src.enums.enums import Role
 from src.DTO.user_dto import User_save
 from sqlalchemy import exc

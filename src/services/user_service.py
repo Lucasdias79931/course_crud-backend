@@ -1,7 +1,6 @@
 from ..DTO.user_dto import User_read, User_save
 from uuid import uuid4
 from ..repositories.user_Repository import UserRepository
-from flask import jsonify, make_response
 
 class User_Service:
     def __init__(self):

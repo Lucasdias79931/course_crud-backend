@@ -7,7 +7,7 @@ class User_Service:
         self.repo = UserRepository()
     
 
-    def crate_user(self, user:User_save)->User_read:
+    def create_user(self, user:User_save)->User_read:
         user.user_id = user.user_id or str(uuid4())
 
         return self.repo.save(user=user)

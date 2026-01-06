@@ -32,17 +32,44 @@ def create_user():
         traceback.print_exc()
         return jsonify({"Error": "Internal error"}), 500
 
-@user_bp.route('/users', methods=['GET'])
-def get_all_users():
+
+@user_bp.route("/users", methods=["GET"])
+def get_users():
     try:
-        users = service.get_all()
-        return jsonify([u.model_dump() for u in users]), 200
+        user_id = request.args.get("user_id")
+        if user_id:
+            user = service.get_by_id(user_id)
+            if not user:
+                return jsonify({"error": "User not found"}), 404
+            return jsonify(user.model_dump()), 200
+        else:
+            users = service.get_all()
+            return jsonify([u.model_dump() for u in users]), 200
 
-    except ValueError as e:
-        return jsonify({"error": str(e)}), 400
-
-    except Exception:
+    except Exception as e:
         import traceback
         traceback.print_exc()
-        return jsonify({"error": "Internal error"}), 500
+        return jsonify({"error": "Internal server error", "details": str(e)}), 500
 
+
+@user_bp.route('/users', methods=['DELETE'])
+def delete():
+    try:
+        
+
+        data = request.get_json()
+        if not data or not "cpf" in data:
+            return jsonify({"Error": "Request cpf is required"}), 400
+        cpf = data.get('cpf')
+        
+            
+        service.delete(cpf=cpf)
+
+        return jsonify({"message": "User deleted successfully"}), 200
+
+    except ValueError as e:
+        print(e)
+        return jsonify({"Error": str(e)}), 400
+    
+    except Exception:
+        return jsonify({"Error": "Internal error"}), 500

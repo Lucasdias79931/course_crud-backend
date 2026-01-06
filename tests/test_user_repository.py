@@ -60,13 +60,23 @@ def test_get_all(app):
     for user in user_ojects_to_test:
         _ = repo.save(user) 
 
-    users = repo.get_all_users()
+    users = repo.get_all()
 
     for UserSave, user_load in zip(user_ojects_to_test, users):
         assert UserSave.name == user_load.name
         assert UserSave.user_id == user_load.user_id
 
+def test_delete(app):
+    
+    repo = UserRepository()
 
+    saved = repo.save(user_dto=user_ojects_to_test[0])
+
+    repo.delete(cpf=saved.cpf)
+
+    user = repo.get_by_id(user_id=saved.user_id)
+
+    assert user.status == Status.NOT_ACTIVE.value
     
 
     

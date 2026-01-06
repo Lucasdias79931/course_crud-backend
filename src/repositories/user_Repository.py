@@ -4,8 +4,9 @@ from ..models.user import User
 from ..models.database import db
 from sqlalchemy import select, exists, text
 from ..enums.enums import Role, Status
+from .Repository import Repository
 
-class UserRepository:
+class UserRepository(Repository[User,UserSave,UserRead]):
 
     def save(self, user_dto: UserSave) -> UserRead:
         try:
@@ -73,7 +74,7 @@ class UserRepository:
         
         except Exception as error:
             raise error
-    def get_all_users(self) -> UserRead | None:
+    def get_all(self) -> UserRead | None:
         try:
             users = db.session.scalars(
                 select(
@@ -125,3 +126,19 @@ class UserRepository:
         except SQLAlchemyError:
             db.session.rollback()
             raise
+        
+    
+    def delete(self, cpf:int)->None:
+        try:
+            user = db.session.query(User).filter(User.cpf == cpf).first()
+
+            if not user:
+                raise ValueError(f"User with id {cpf}, not found")
+            
+            user.status = Status.NOT_ACTIVE.value
+
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            raise
+

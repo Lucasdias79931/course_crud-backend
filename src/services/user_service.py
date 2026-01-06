@@ -24,4 +24,10 @@ class User_Service:
     
     def get_all(self)->list[UserRead]:
 
-        return self.repo.get_all_users()
+        return self.repo.get_all()
+    
+    def delete(self, cpf)->None:
+
+        if not cpf:
+            raise ValueError("User cpf must be sent") 
+        self.repo.delete(cpf=cpf)

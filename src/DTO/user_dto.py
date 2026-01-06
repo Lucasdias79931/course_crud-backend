@@ -1,16 +1,8 @@
 from pydantic import BaseModel
 from typing import List, Optional
-from enum import Enum
+from ..enums.enums import Role, Status
 
 
-class Role(Enum):
-    ADMIN = "ADMIN"
-    USER = "USER"
-
-class Status(Enum):
-    ACTIVE = "ACTIVE"
-    NOT_ACTIVE = "NOT_ACTIVE"
-    PENDING = "PENDING"
 
 
 class UserSave(BaseModel):

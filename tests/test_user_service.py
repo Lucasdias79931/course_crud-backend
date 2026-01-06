@@ -35,6 +35,6 @@ def test_get_by_id(app):
 
     assert user.user_id == saved.user_id
     assert user.cpf == saved.cpf
-    assert user.role.value == saved.role.value
+    assert user.role == saved.role
     for user_book, saved_book in zip(user.books,saved.books):
         assert user_book == saved_book

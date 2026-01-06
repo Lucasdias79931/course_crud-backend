@@ -15,7 +15,10 @@ class Book(db.Model):
         unique=True,
         nullable=False
     )
-    visualization: Mapped[Enum] = mapped_column(Enum(Visualization), nullable=False)
+    visualization: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False
+    )
     title: Mapped[str] = mapped_column(String(200), nullable=False)
 
     user_id: Mapped[str] = mapped_column(

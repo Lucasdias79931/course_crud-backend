@@ -2,15 +2,15 @@ from enum import Enum
 
 
 class Status(Enum):
-    isActive = 1
-    notActive = 2
-    pending = 3
+    ACTIVE = "ACTIVE"
+    NOT_ACTIVE = "NOT_ACTIVE"
+    PENDING = "PENDING"
 
 
-class Visualization(Enum):
-    public = 1
-    private = 2
+class Visualization(str, Enum):
+    PUBLIC = "PUBLIC"
+    PRIVATE = "PRIVATE"
 
-class Role(Enum):
-    ADM = 1
-    Normal = 2
+class Role(str, Enum):
+    ADMIN = "ADMIN"
+    USER = "USER"

@@ -1,7 +1,7 @@
 from src.app import create_app
 from src.repositories.user_Repository import UserRepository
-from src.enums.enums import Role
-from src.DTO.user_dto import User_save
+from src.enums.enums import Role, Status
+from src.DTO.user_dto import UserSave
 from sqlalchemy import exc
 from uuid import uuid4
 import bcrypt
@@ -10,11 +10,11 @@ import traceback
 app = create_app()
 
 
-user = User_save(
+user = UserSave(
         user_id=str(uuid4()),
         name="lucas",
         cpf=6485000550,
-        role=Role.ADM,
+        role=Role.ADMIN,
         password=bcrypt.hashpw("12345678".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
         books=[]
     )
@@ -26,13 +26,13 @@ try:
         print("Adm created sucessfully")
 
         normal_saved = repo.save(
-            User_save(
+            UserSave(
                 user_id=str(uuid4()),
                 name = "fab",
                 books=[],
                 password=bcrypt.hashpw("12345678".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
                 cpf=34254622413,
-                role=Role.Normal
+                role=Role.USER
             )
         )
 

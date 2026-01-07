@@ -17,7 +17,7 @@ def create_user():
         user_dto = UserSave(**data)
         
             
-        user = service.create_user(user_dto)
+        user = service.create(user_dto)
 
         return jsonify(user.model_dump()), 201
 

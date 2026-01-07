@@ -7,7 +7,7 @@ user_oject_to_test = UserSave(
         user_id=str(uuid4()),
         name="lucas",
         cpf=6485000550,
-        password=bcrypt.hashpw("12345678".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
+        password='1234556678',
         books=[],
         role=Role.ADMIN,
         status=Status.ACTIVE
@@ -16,9 +16,9 @@ user_oject_to_test = UserSave(
 
 
 
-def test_create_user(app):
+def test_create(app):
     service = User_Service()
-    saved = service.create_user(user_oject_to_test)
+    saved = service.create(user_oject_to_test)
 
 
     assert saved.name == "lucas"
@@ -29,7 +29,7 @@ def test_create_user(app):
 
 def test_get_by_id(app):
     service = User_Service()
-    saved = service.create_user(user_oject_to_test)
+    saved = service.create(user_oject_to_test)
 
     user = service.get_by_id(user_id=saved.user_id)
 

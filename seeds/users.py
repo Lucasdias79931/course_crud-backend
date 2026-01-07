@@ -15,7 +15,7 @@ user = UserSave(
         name="lucas",
         cpf=6485000550,
         role=Role.ADMIN,
-        password=bcrypt.hashpw("12345678".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
+        password='12345678',
         books=[]
     )
 try:
@@ -30,7 +30,7 @@ try:
                 user_id=str(uuid4()),
                 name = "fab",
                 books=[],
-                password=bcrypt.hashpw("12345678".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
+                password='12345678',
                 cpf=34254622413,
                 role=Role.USER
             )

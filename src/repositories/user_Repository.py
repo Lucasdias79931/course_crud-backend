@@ -84,7 +84,7 @@ class UserRepository(Repository[User,UserSave,UserRead]):
             users = db.session.scalars(
                 select(
                     User
-                )
+                ).where(User.status==Status.ACTIVE.value)
             ).all()
 
             return [UserRead(

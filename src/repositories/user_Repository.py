@@ -5,11 +5,14 @@ from ..models.database import db
 from sqlalchemy import select, exists, text
 from ..enums.enums import Role, Status
 from .Repository import Repository
+import traceback
 
 class UserRepository(Repository[User,UserSave,UserRead]):
 
     def save(self, user_dto: UserSave) -> UserRead:
         try:
+
+
             user = User(
                 user_id=user_dto.user_id,
                 name=user_dto.name,
@@ -36,7 +39,7 @@ class UserRepository(Repository[User,UserSave,UserRead]):
 
         except SQLAlchemyError as error:
             db.session.rollback()
-            raise error
+            traceback.print_exc()
         except Exception as error:
             db.session.rollback()
             raise error
@@ -60,7 +63,8 @@ class UserRepository(Repository[User,UserSave,UserRead]):
             )
 
         except SQLAlchemyError as error:
-            raise error
+            traceback.print_exc()
+            raise Exception
         
         except Exception as error:
             raise error
@@ -70,19 +74,19 @@ class UserRepository(Repository[User,UserSave,UserRead]):
             result = db.session.execute(query, {"cpf": cpf}).scalar()
             return result
         except SQLAlchemyError as error:
-            raise error
+            traceback.print_exc()
         
         except Exception as error:
             raise error
+        
     def get_all(self) -> UserRead | None:
         try:
             users = db.session.scalars(
                 select(
                     User
-                ).where(User.status==Status.ACTIVE.value)
+                )
             ).all()
 
-            
             return [UserRead(
                 user_id=user.user_id,
                 name=user.name,
@@ -94,7 +98,8 @@ class UserRepository(Repository[User,UserSave,UserRead]):
                 ]) for user in users]
            
         except SQLAlchemyError as error:
-            raise error
+            traceback.print_exc()
+            raise Exception
         
         except Exception as error:
             raise error
@@ -125,7 +130,8 @@ class UserRepository(Repository[User,UserSave,UserRead]):
 
         except SQLAlchemyError:
             db.session.rollback()
-            raise
+            traceback.print_exc()
+            raise Exception
         
     
     def delete(self, cpf:int)->None:
@@ -140,5 +146,6 @@ class UserRepository(Repository[User,UserSave,UserRead]):
             db.session.commit()
         except SQLAlchemyError:
             db.session.rollback()
-            raise
+            traceback.print_exc()
+            raise Exception
 

@@ -2,7 +2,7 @@ from pydantic import BaseModel
 from typing import Optional, List
 from ..enums.enums import Visualization, Status
 
-class book_dto(BaseModel):
+class Book_dto(BaseModel):
     book_id:Optional[str] 
     title:str
     visualization:Visualization

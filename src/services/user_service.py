@@ -27,7 +27,8 @@ class User_Service(Service[UserSave,UserRead]):
         if user.password:
             user.password = bcrypt.hashpw(user.password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
 
-        
+        return self.repo.update(user_dto=user)
+    
     def get_by_id(self, user_id:str)->UserRead:
         if not user_id:
             raise ValueError("User id must be sent")

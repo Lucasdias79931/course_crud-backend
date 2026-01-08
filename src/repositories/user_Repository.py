@@ -4,7 +4,7 @@ from ..models.user import User
 from ..models.database import db
 from sqlalchemy import select, exists, text
 from ..enums.enums import Role, Status
-from .Repository import Repository
+from .repository import Repository
 import traceback
 
 class UserRepository(Repository[User,UserSave,UserRead]):
@@ -111,9 +111,21 @@ class UserRepository(Repository[User,UserSave,UserRead]):
             if not user:
                 return None
 
+            if user_dto.cpf != user.cpf:
+                cpf_exists = db.session.scalar(
+                    select(User.user_id)
+                    .where(
+                        User.cpf == user_dto.cpf,
+                        User.user_id != user.user_id
+                    )
+                )
+
+                if cpf_exists:
+                    raise ValueError("CPF is already registered to other user.")
+
             user.name = user_dto.name
             user.cpf = user_dto.cpf
-            user.role = user_dto.role
+            user.role = user_dto.role.value
 
             if user_dto.password:
                 user.password = user_dto.password
@@ -125,6 +137,7 @@ class UserRepository(Repository[User,UserSave,UserRead]):
                 name=user.name,
                 cpf=user.cpf,
                 role=user.role,
+                status=user.status,
                 books=[book.title for book in user.books]
             )
 
@@ -132,6 +145,11 @@ class UserRepository(Repository[User,UserSave,UserRead]):
             db.session.rollback()
             traceback.print_exc()
             raise Exception
+
+        except ValueError:
+            db.session.rollback()
+            raise
+
         
     
     def delete(self, cpf:int)->None:

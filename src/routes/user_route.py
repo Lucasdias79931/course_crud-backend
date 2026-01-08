@@ -32,6 +32,31 @@ def create_user():
         traceback.print_exc()
         return jsonify({"Error": "Internal error"}), 500
 
+@user_bp.route('/users', methods=["PUT"])
+def allUpdate():
+    try:
+        
+
+        data = request.get_json()
+        if not data:
+            return jsonify({"Error": "Request body is required"}), 400
+        user_dto = UserSave(**data)
+        
+            
+        user = service.update(user_dto)
+
+        return jsonify(user.model_dump()), 200
+
+    except ValueError as e:
+        print(e)
+        return jsonify({"Error": str(e)}), 400
+    
+    except CPFAlreadyExists as e:
+        return jsonify({"Error": e.message}), 400
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        return jsonify({"Error": "Internal error"}), 500
 
 @user_bp.route("/users", methods=["GET"])
 def get_users():
